@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WinTask Inspector — Process &amp; Running File Manager</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">WT</div>
+        <div>
+          <h1>WinTask Inspector</h1>
+          <p class="subtitle">Separate Windows OS programs, inspect running files, stop/delete, and search the web</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span id="adminBadge" class="badge badge-neutral">Checking privileges...</span>
+        <button id="relaunchAdminBtn" class="btn btn-ghost hidden" title="Relaunch with Administrator privileges to inspect all system paths">
+          Run as Admin
+        </button>
+        <label class="toggle-label">
+          <input type="checkbox" id="autoRefreshToggle" />
+          <span>Auto-refresh (5s)</span>
+        </label>
+        <button id="refreshBtn" class="btn btn-secondary">Refresh</button>
+        <button id="deepScanBtn" class="btn btn-primary" title="Scan PE entropy, packers, RWX sections, and API indicators across running executables">
+          Deep Threat Scan
+        </button>
+        <button id="searchAllSuspiciousBtn" class="btn btn-warning" title="Search Google for all flagged suspicious processes">
+          Search All Suspicious (Google)
+        </button>
+        <button id="vtAllSuspiciousBtn" class="btn btn-outline-warning" title="Check all flagged suspicious files on VirusTotal">
+          VirusTotal All Suspicious
+        </button>
+      </div>
+    </header>
+
+    <section class="summary-grid">
+      <button class="summary-card active" data-filter="all">
+        <span class="card-label">All Running</span>
+        <span id="countTotal" class="card-value">0</span>
+      </button>
+      <button class="summary-card card-windows" data-filter="windows">
+        <span class="card-label">Windows System</span>
+        <span id="countWindows" class="card-value">0</span>
+      </button>
+      <button class="summary-card card-third-party" data-filter="third_party">
+        <span class="card-label">Third-Party Apps</span>
+        <span id="countThirdParty" class="card-value">0</span>
+      </button>
+      <button class="summary-card card-suspicious" data-filter="suspicious">
+        <span class="card-label">Suspicious / Flagged</span>
+        <span id="countSuspicious" class="card-value">0</span>
+      </button>
+    </section>
+
+    <section class="toolbar">
+      <div class="tabs" id="categoryTabs">
+        <button class="tab active" data-filter="all">All Processes</button>
+        <button class="tab" data-filter="windows">Windows Provided</button>
+        <button class="tab" data-filter="third_party">Third-Party</button>
+        <button class="tab" data-filter="suspicious">Suspicious</button>
+      </div>
+
+      <div class="search-sort">
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Search by name, PID, path, or publisher..."
+          autocomplete="off"
+        />
+        <select id="sortSelect" aria-label="Sort processes">
+          <option value="risk_mem">Sort: Risk &amp; Memory</option>
+          <option value="mem_desc">Sort: Memory (High → Low)</option>
+          <option value="name_asc">Sort: Name (A → Z)</option>
+          <option value="pid_asc">Sort: PID (Low → High)</option>
+        </select>
+      </div>
+    </section>
+
+    <main class="workspace">
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Process</th>
+              <th>PID</th>
+              <th>Category</th>
+              <th>Risk</th>
+              <th>Memory</th>
+              <th>Publisher</th>
+              <th>Executable Path</th>
+              <th class="actions-col">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="processTableBody">
+            <tr>
+              <td colspan="8" class="empty-state">Loading running processes...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <aside id="inspectorPanel" class="inspector hidden">
+        <div class="inspector-header">
+          <div>
+            <h2 id="inspName">Process Name</h2>
+            <span id="inspCategoryBadge" class="badge">Category</span>
+          </div>
+          <button id="closeInspectorBtn" class="btn-icon" title="Close">✕</button>
+        </div>
+
+        <div class="inspector-body">
+          <div class="detail-group">
+            <div class="detail-row"><span>Risk Score</span><strong id="inspRisk">-</strong></div>
+            <div class="detail-row"><span>PID / Parent</span><strong id="inspPid">-</strong></div>
+            <div class="detail-row"><span>Memory / Threads</span><strong id="inspMem">-</strong></div>
+            <div class="detail-row"><span>Publisher</span><strong id="inspCompany">-</strong></div>
+            <div class="detail-row"><span>Description</span><strong id="inspDesc">-</strong></div>
+            <div class="detail-row"><span>File Size</span><strong id="inspSize">-</strong></div>
+            <div class="detail-row"><span>PE Max Entropy</span><strong id="inspEntropy">-</strong></div>
+            <div class="detail-row"><span>Digital Signature</span><strong id="inspSig">Checking...</strong></div>
+            <div class="detail-row"><span>Signer</span><strong id="inspSigner">-</strong></div>
+          </div>
+
+          <div class="detail-block">
+            <label>Free Threat Intel (CIRCL + MalwareBazaar)</label>
+            <div id="inspIntelBox" class="code-box">Click "Free Threat Intel Check" below to query SHA-256</div>
+          </div>
+
+          <div class="detail-block">
+            <label>Active Network Connections</label>
+            <div id="inspNetBox" class="code-box">None detected</div>
+          </div>
+
+          <div class="detail-block">
+            <label>Executable Path</label>
+            <code id="inspPath" class="code-box">-</code>
+          </div>
+
+          <div class="detail-block">
+            <label>SHA-256 Hash</label>
+            <code id="inspHash" class="code-box">Computing...</code>
+          </div>
+
+          <div class="detail-block">
+            <label>Classification &amp; Risk Notes</label>
+            <ul id="inspReasons" class="reasons-list"></ul>
+          </div>
+
+          <div class="inspector-actions">
+            <button id="inspThreatIntelBtn" class="btn btn-primary">Free Threat Intel Check (Hash)</button>
+            <button id="inspSearchGoogleBtn" class="btn btn-secondary">Search on Google</button>
+            <button id="inspSearchVtBtn" class="btn btn-secondary">Check on VirusTotal</button>
+            <button id="inspStopBtn" class="btn btn-danger-outline">Stop Process</button>
+            <button id="inspDeleteBtn" class="btn btn-danger">Stop &amp; Move to Recycle Bin</button>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div id="confirmModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <h3 id="modalTitle">Confirm Action</h3>
+      <p id="modalMessage"></p>
+      <label id="modalPermanentWrap" class="checkbox-row hidden">
+        <input type="checkbox" id="modalPermanentCheck" />
+        <span>Permanently delete file (skip Recycle Bin)</span>
+      </label>
+      <div class="modal-actions">
+        <button id="modalCancelBtn" class="btn btn-ghost">Cancel</button>
+        <button id="modalConfirmBtn" class="btn btn-danger">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

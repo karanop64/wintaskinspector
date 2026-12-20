@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WinTask Inspector — Free Process &amp; Threat Monitor for Windows &amp; Linux</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-badge">WT</span>
+        <span>WinTask Inspector</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#security">Security Engine</a>
+        <a href="#downloads">Downloads</a>
+        <a href="#how-to-download">How to Download</a>
+      </nav>
+      <a href="../dist/WinTaskInspector-Setup.exe" download class="btn btn-primary btn-sm">
+        Download v1.0.1
+      </a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="pill">v1.0.1 • Windows &amp; Linux • 100% Free</span>
+        <h1>Take control of every running file.</h1>
+        <p>
+          WinTask Inspector separates Windows &amp; Linux system processes from third-party apps,
+          detects suspicious binaries for free, checks VirusTotal, and lets you stop or delete
+          unwanted programs in seconds.
+        </p>
+        <div class="hero-ctas">
+          <a href="../dist/WinTaskInspector-Setup.exe" download class="btn btn-primary">
+            Download Installer (.exe)
+          </a>
+          <a href="../dist/WinTaskInspector.exe" download class="btn btn-outline">
+            Portable App (.exe)
+          </a>
+        </div>
+        <div class="hero-meta">
+          Windows 10/11 &amp; Linux • No API keys required • Built-in in-app updater
+        </div>
+      </div>
+
+      <div class="mockup-wrap">
+        <div class="mockup-window">
+          <div class="mockup-top">
+            <strong>WinTask Inspector v1.0.1</strong>
+            <span style="color:#56d364;">● Threat Engine Active</span>
+          </div>
+          <div class="mockup-kpis">
+            <div class="mkpi"><span>Windows OS</span><strong style="color:#79c0ff;">68</strong></div>
+            <div class="mkpi"><span>Third-Party</span><strong style="color:#56d364;">24</strong></div>
+            <div class="mkpi"><span>Suspicious</span><strong style="color:#ff7b72;">1</strong></div>
+          </div>
+          <div class="mrow">
+            <span>svchost.exe (PID 1140)</span>
+            <span class="tag tag-win">Windows OS • 0/100</span>
+          </div>
+          <div class="mrow">
+            <span>chrome.exe (PID 4820)</span>
+            <span class="tag tag-tp">Third-Party • 0/100</span>
+          </div>
+          <div class="mrow">
+            <span>unknown_dropper.exe (Temp)</span>
+            <span class="tag tag-susp">Suspicious • 85/100</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="trust-strip">
+    <div class="container trust-grid">
+      <div class="trust-item">
+        <div class="trust-icon">OS</div>
+        <div>
+          <strong>OS Process Separation</strong>
+          <span>Isolates core Windows &amp; Linux system files automatically</span>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">AI</div>
+        <div>
+          <strong>100% Free Threat Detector</strong>
+          <span>PE/ELF entropy, packers, masquerading &amp; CIRCL/MalwareBazaar</span>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">VT</div>
+        <div>
+          <strong>1-Click VirusTotal &amp; Web</strong>
+          <span>Scan any running file, remote IP, or all suspicious items</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="eyebrow">Built for Speed &amp; Clarity</div>
+        <h2>A little more clarity, every day.</h2>
+        <p>Inspect everything running on your device without sifting through cluttered system tools.</p>
+      </div>
+      <div class="cards-3">
+        <div class="card">
+          <div class="card-icon">01</div>
+          <h3>Separate System Programs</h3>
+          <p>Automatically groups Windows OS (`C:\Windows`) and Linux OS (`/usr/bin`, `/sbin`) processes away from third-party software.</p>
+          <a href="#downloads" class="card-link">Download now →</a>
+        </div>
+        <div class="card">
+          <div class="card-icon">02</div>
+          <h3>Stop or Delete Running Files</h3>
+          <p>Terminate unwanted processes and move locked executables to the Recycle Bin or Trash while protecting critical OS files.</p>
+          <a href="#downloads" class="card-link">Get the desktop app →</a>
+        </div>
+        <div class="card">
+          <div class="card-icon">03</div>
+          <h3>Search Web &amp; VirusTotal</h3>
+          <p>Look up any process on Google, check SHA-256 hashes and remote IPs on VirusTotal, or batch-scan all suspicious files at once.</p>
+          <a href="#security" class="card-link">See security engine →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="security" class="dark-section">
+    <div class="container dark-grid">
+      <div>
+        <div class="eyebrow" style="color:#38bdf8;">Free Deep Threat Scan</div>
+        <h2>More focus. Less friction.</h2>
+        <p>
+          Every running executable is scored from 0 to 100 using local binary inspection and free public threat intelligence—no subscriptions or API keys.
+        </p>
+        <ul class="checklist">
+          <li>PE &amp; ELF Shannon entropy and packer detection (UPX, Themida, RWX)</li>
+          <li>Masquerading, typosquatting, and parent-child anomaly checks</li>
+          <li>Free SHA-256 lookups via CIRCL Hashlookup &amp; MalwareBazaar</li>
+          <li>Active TCP/UDP connection correlation per process</li>
+        </ul>
+      </div>
+      <div class="dark-preview">
+        <small style="color:#94a3b8;">Inspector Summary</small>
+        <h3 style="margin-top:4px;">Multi-Signal Threat Scoring</h3>
+        <div class="dark-preview-grid">
+          <div class="dp-box">
+            <small>Binary Analysis</small>
+            <strong style="color:#38bdf8;">PE &amp; ELF Entropy</strong>
+          </div>
+          <div class="dp-box">
+            <small>Free Hash Intel</small>
+            <strong style="color:#4ade80;">CIRCL + Abuse.ch</strong>
+          </div>
+          <div class="dp-box">
+            <small>Network Monitor</small>
+            <strong style="color:#fbbf24;">Remote IP VT Scan</strong>
+          </div>
+          <div class="dp-box">
+            <small>Auto Updater</small>
+            <strong style="color:#f8fafc;">In-App Patching</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="downloads" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="eyebrow">Downloads • v1.0.1</div>
+        <h2>A simpler day starts here.</h2>
+        <p>Choose the installer or portable package for your operating system.</p>
+      </div>
+      <div class="cards-3">
+        <div class="card">
+          <div class="card-icon">WIN</div>
+          <h3>Windows Installer</h3>
+          <p>Standard Setup Wizard (`WinTaskInspector-Setup.exe`). Creates Desktop &amp; Start Menu shortcuts and registers an uninstaller.</p>
+          <a href="../dist/WinTaskInspector-Setup.exe" download class="btn btn-primary btn-sm">
+            Download Setup.exe (24.8 MB)
+          </a>
+        </div>
+        <div class="card">
+          <div class="card-icon">EXE</div>
+          <h3>Windows Portable</h3>
+          <p>Standalone desktop executable (`WinTaskInspector.exe`). Zero installation required—run directly from any folder.</p>
+          <div class="hash-code">SHA-256: 8269c67892f7999a...</div>
+          <a href="../dist/WinTaskInspector.exe" download class="btn btn-outline btn-sm">
+            Download Portable .exe (12.6 MB)
+          </a>
+        </div>
+        <div class="card">
+          <div class="card-icon">LNX</div>
+          <h3>Linux &amp; Source Zip</h3>
+          <p>Cross-platform Python source + `build_linux.sh` and `install_linux.sh` for `/proc` &amp; ELF inspection on Linux.</p>
+          <a href="../WinTask-Inspector.zip" download class="btn btn-outline btn-sm">
+            Download Source &amp; Linux Kit
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how-to-download" class="section guide-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="eyebrow">Step-by-Step Guide</div>
+        <h2>How to Download &amp; Install</h2>
+        <p>Follow the commands below for Windows or Linux. Click Copy on any command.</p>
+      </div>
+
+      <div class="guide-tabs">
+        <button type="button" class="guide-tab active" data-os="windows">Windows (10 / 11)</button>
+        <button type="button" class="guide-tab" data-os="linux">Linux (Ubuntu / Debian / Fedora)</button>
+      </div>
+
+      <!-- Windows Panel (Direct Download Only — No Commands) -->
+      <div id="guide-windows" class="guide-panel active">
+        <div class="step-card">
+          <span class="step-num">Step 1 • Download</span>
+          <h3>Download Windows Installer</h3>
+          <p>Click the button below to download the official Windows Setup Wizard (<code>WinTaskInspector-Setup.exe</code>).</p>
+          <a href="../dist/WinTaskInspector-Setup.exe" download class="btn btn-primary btn-sm" style="margin-top:auto;">
+            Download Installer (.exe)
+          </a>
+        </div>
+
+        <div class="step-card">
+          <span class="step-num">Step 2 • Install</span>
+          <h3>Double-Click &amp; Click Install</h3>
+          <p>Open <strong>WinTaskInspector-Setup.exe</strong> and click <strong>Install</strong>. It automatically adds Desktop and Start Menu shortcuts and launches the app.</p>
+          <a href="#downloads" class="btn btn-outline btn-sm" style="margin-top:auto;">
+            View Package Details
+          </a>
+        </div>
+
+        <div class="step-card">
+          <span class="step-num">Optional • Portable</span>
+          <h3>Or Run Portable App Directly</h3>
+          <p>Prefer not to install? Download <strong>WinTaskInspector.exe</strong> and double-click it to run immediately from any folder.</p>
+          <a href="../dist/WinTaskInspector.exe" download class="btn btn-outline btn-sm" style="margin-top:auto;">
+            Download Portable (.exe)
+          </a>
+        </div>
+      </div>
+
+      <!-- Linux Panel -->
+      <div id="guide-linux" class="guide-panel">
+        <div class="step-card">
+          <span class="step-num">Step 1 • Extract</span>
+          <h3>Download &amp; Unzip Kit</h3>
+          <p>Download <strong>WinTask-Inspector.zip</strong> above and extract it into a folder in your terminal:</p>
+          <div class="cmd-box">
+            <button type="button" class="copy-btn">Copy</button>
+            <pre>unzip WinTask-Inspector.zip -d wintask-inspector
+cd wintask-inspector</pre>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <span class="step-num">Step 2 • Quick Run</span>
+          <h3>Run Directly with Python 3</h3>
+          <p>Ensure Tkinter is installed (<code>python3-tk</code> on Debian/Ubuntu) and launch the native desktop app:</p>
+          <div class="cmd-box">
+            <button type="button" class="copy-btn">Copy</button>
+            <pre>sudo apt-get install -y python3-tk
+python3 desktop_app.py</pre>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <span class="step-num">Step 3 • Build &amp; Install</span>
+          <h3>Build Binary &amp; App Menu Icon</h3>
+          <p>Compile a standalone Linux binary and install it to <code>~/.local/bin/wintask-inspector</code> and your Applications menu:</p>
+          <div class="cmd-box">
+            <button type="button" class="copy-btn">Copy</button>
+            <pre>python3 -m pip install pyinstaller
+chmod +x build_linux.sh installer/install_linux.sh
+./build_linux.sh
+./dist/linux_pkg/install.sh</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-wrap">
+    <div class="container">
+      <div class="cta-banner">
+        <div>
+          <h2>Make room for safer computing.</h2>
+          <p>Download WinTask Inspector v1.0.1 free for Windows &amp; Linux.</p>
+        </div>
+        <a href="../dist/WinTaskInspector-Setup.exe" download class="btn btn-white">
+          Download WinTask Inspector
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <strong style="color:#0f172a;font-size:15px;">WinTask Inspector</strong>
+          <p style="margin-top:8px;">Free desktop process manager, OS separator, and suspicious running file detector.</p>
+        </div>
+        <div>
+          <h4>Downloads</h4>
+          <ul>
+            <li><a href="../dist/WinTaskInspector-Setup.exe" download>Windows Installer (.exe)</a></li>
+            <li><a href="../dist/WinTaskInspector.exe" download>Portable App (.exe)</a></li>
+            <li><a href="../WinTask-Inspector.zip" download>Linux / Source (.zip)</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Features</h4>
+          <ul>
+            <li><a href="#features">OS Separation</a></li>
+            <li><a href="#security">Deep Threat Scan</a></li>
+            <li><a href="#how-to-download">How to Download</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Release</h4>
+          <ul>
+            <li><a href="../update.json">Manifest (v1.0.1)</a></li>
+            <li><a href="../README.md">Documentation</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 WinTask Inspector</span>
+        <span>v1.0.1 • Windows &amp; Linux</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // OS guide tab switching
+    document.querySelectorAll(".guide-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".guide-tab").forEach((t) => t.classList.remove("active"));
+        document.querySelectorAll(".guide-panel").forEach((p) => p.classList.remove("active"));
+        tab.classList.add("active");
+        const panel = document.getElementById("guide-" + tab.dataset.os);
+        if (panel) panel.classList.add("active");
+      });
+    });
+
+    // Copy command buttons (works over HTTP and file://)
+    document.querySelectorAll(".copy-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const pre = btn.parentElement.querySelector("pre");
+        const text = pre ? pre.textContent : "";
+        if (!text) return;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            throw new Error("fallback");
+          }
+        } catch {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+        }
+        const orig = btn.textContent;
+        btn.textContent = "Copied!";
+        btn.classList.add("copied");
+        setTimeout(() => {
+          btn.textContent = orig;
+          btn.classList.remove("copied");
+        }, 1800);
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "version": "1.0.1",
+  "download_url": "C:\\codding task\\02 project\\dist\\WinTaskInspector.exe",
+  "notes": "v1.0.1: Replaced 3-dots with 3-lines menu (\u2630), fixed Check Update HTTP 404, and improved in-app updater.",
+  "sha256": "8269c67892f7999a970ef4c4c39f2a37e60eb4a823721edbd1ecb3a40d464608",
+  "package_type": "exe"
+}
