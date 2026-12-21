@@ -6,6 +6,7 @@ Write-Host "1. Building standalone desktop WinTaskInspector.exe (Pure Native Sof
 python -m PyInstaller --noconfirm --clean --onefile --windowed `
     --name WinTaskInspector `
     --icon "assets\app.ico" `
+    --version-file "version_info.txt" `
     --add-data "assets;assets" `
     --add-data "update.json;." `
     desktop_app.py
@@ -22,6 +23,7 @@ Write-Host "2. Building GUI Windows Installer (WinTaskInspector-Setup.exe)..."
 python -m PyInstaller --noconfirm --clean --onefile --windowed `
     --name WinTaskInspector-Setup `
     --icon "assets\app.ico" `
+    --version-file "version_info.txt" `
     --add-data "$AppExe;." `
     --add-data "$UninstallPs1;." `
     --add-data "$UninstallBat;." `
